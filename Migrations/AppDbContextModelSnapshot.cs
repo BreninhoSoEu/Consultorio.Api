@@ -58,7 +58,33 @@ namespace Consultorio.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Consultorios", (string)null);
+                    b.ToTable("Consultorios");
+                });
+
+            modelBuilder.Entity("Consultorio.Api.Models.Medico", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ConsultorioId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Crm")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConsultorioId");
+
+                    b.ToTable("Medicos");
                 });
 
             modelBuilder.Entity("Consultorio.Api.Models.Paciente", b =>
@@ -83,7 +109,18 @@ namespace Consultorio.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Pacientes", (string)null);
+                    b.ToTable("Pacientes");
+                });
+
+            modelBuilder.Entity("Consultorio.Api.Models.Medico", b =>
+                {
+                    b.HasOne("Consultorio.Api.Models.Consultorio", "Consultorio")
+                        .WithMany()
+                        .HasForeignKey("ConsultorioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Consultorio");
                 });
 #pragma warning restore 612, 618
         }
